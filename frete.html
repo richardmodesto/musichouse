@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frete e entrega — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = `
+  ${renderPageHeader('Frete e entrega', 'Tudo sobre prazos, custos e regiões atendidas.', [{label:'Home',to:'index.html'},{label:'Frete e entrega'}])}
+  <div class="container" style="padding:3.5rem 1rem">
+    
+<div style="max-width:780px">
+  <table class="table" style="margin-bottom:2rem">
+    <thead><tr><th>Região</th><th>Prazo</th><th>Frete grátis acima</th></tr></thead>
+    <tbody>
+      <tr><td>Sudeste</td><td>2-3 dias úteis</td><td>R$ 299</td></tr>
+      <tr><td>Sul</td><td>3-4 dias úteis</td><td>R$ 399</td></tr>
+      <tr><td>Centro-Oeste</td><td>4-5 dias úteis</td><td>R$ 499</td></tr>
+      <tr><td>Nordeste</td><td>5-7 dias úteis</td><td>R$ 599</td></tr>
+      <tr><td>Norte</td><td>7-10 dias úteis</td><td>R$ 699</td></tr>
+    </tbody>
+  </table>
+  <p style="color:hsl(var(--muted-foreground))">Frete expresso (24h) disponível para capitais.</p>
+</div>
+
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+function renderCart() {
+  const cart = getCart();
+  const items = cart.map(c => ({ ...c, product: PRODUCTS.find(p => p.id === c.id) })).filter(c => c.product);
+  const subtotal = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+  const frete = subtotal > 499 || items.length === 0 ? 0 : 49.90;
+  const total = subtotal + frete;
+
+  const content = `
+    ${renderPageHeader('Seu carrinho', '', [{label:'Home',to:'index.html'},{label:'Carrinho'}])}
+    <div class="container">
+      <div class="cart-grid">
+        <div>
+          ${items.length === 0 ? `<div style="text-align:center;padding:4rem;border:1px solid hsl(var(--border));background:hsl(var(--surface))"><p style="color:hsl(var(--muted-foreground));margin-bottom:1rem">Seu carrinho está vazio.</p><a href="loja.html" class="btn btn-primary">Continuar comprando</a></div>` :
+            items.map(i => `
+              <div class="cart-item">
+                <img src="${i.product.image}" alt="${i.product.name}">
+                <div class="cart-item-info">
+                  <div class="product-brand">${i.product.brand}</div>
+                  <a href="produto.html?slug=${i.product.slug}"><strong>${i.product.name}</strong></a>
+                  <div style="margin-top:0.5rem;color:hsl(var(--primary));font-weight:600">${formatPrice(i.product.price)}</div>
+                </div>
+                <div class="qty-control">
+                  <button onclick="updateCartQty('${i.id}', ${i.qty-1}); renderCart()">−</button>
+                  <input type="text" value="${i.qty}" readonly>
+                  <button onclick="updateCartQty('${i.id}', ${i.qty+1}); renderCart()">+</button>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="removeFromCart('${i.id}'); renderCart()">🗑️</button>
+              </div>`).join('')}
+        </div>
+        <aside class="cart-summary">
+          <h3 style="margin-bottom:1rem">Resumo</h3>
+          <div class="cart-summary-row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+          <div class="cart-summary-row"><span>Frete</span><span>${frete === 0 ? 'Grátis' : formatPrice(frete)}</span></div>
+          <div class="cart-summary-row cart-summary-total"><span>Total</span><span style="color:hsl(var(--primary))">${formatPrice(total)}</span></div>
+          <a href="checkout.html" class="btn btn-hero btn-lg" style="width:100%;margin-top:1rem">Finalizar compra →</a>
+          <a href="loja.html" class="btn btn-ghost btn-sm" style="width:100%;margin-top:0.5rem">Continuar comprando</a>
+        </aside>
+      </div>
+    </div>
+  `;
+  mountLayout(content);
+}
+renderCart();
+
+  </script>
+</body>
+</html>

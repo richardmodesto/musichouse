@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const slug = getQueryParam('slug') || 'guia-microfones-2026';
+const titles = {'guia-microfones-2026':'Guia definitivo: como escolher seu primeiro microfone','home-studio-3000':'Home studio por menos de R$ 3.000','tubular-vs-modeler':'Amplificador valvulado vs modulador digital','pedais-2026':'Top 10 pedais lançados em 2026'};
+const t = titles[slug] || 'Post';
+const content = `
+  ${renderPageHeader(t, 'Publicado em 15 abr 2026 · 8 min de leitura', [{label:'Blog',to:'blog.html'},{label:t}])}
+  <article class="container" style="padding:3rem 1rem;max-width:780px">
+    <p style="font-size:1.125rem;color:hsl(var(--muted-foreground));margin-bottom:1.5rem">A escolha do equipamento certo pode transformar completamente o resultado da sua gravação. Neste artigo, vamos abordar os principais pontos a considerar.</p>
+    <p style="margin-bottom:1.5rem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tincidunt nulla a velit pellentesque tincidunt. Nullam sed quam at quam vestibulum sodales.</p>
+    <h2 style="margin:2rem 0 1rem">Tipos de equipamento</h2>
+    <p style="margin-bottom:1.5rem">Existem diversas categorias e modelos no mercado. Cada um atende a necessidades específicas e oferece resultados distintos.</p>
+    <h2 style="margin:2rem 0 1rem">Considerações finais</h2>
+    <p style="margin-bottom:1.5rem">Antes de investir, teste sempre que possível e fale com nossos consultores especializados.</p>
+    <a href="contato.html" class="btn btn-primary">Falar com um especialista</a>
+  </article>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

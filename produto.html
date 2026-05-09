@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const slug = getQueryParam('slug') || 'fender-strat-player';
+const p = PRODUCTS.find(x => x.slug === slug) || PRODUCTS[0];
+const oldPriceHtml = p.oldPrice ? `<span style="color:hsl(var(--muted-foreground));text-decoration:line-through;font-size:1rem">${formatPrice(p.oldPrice)}</span>` : '';
+const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+const content = `
+  ${renderPageHeader(p.name, '', [{label:'Home',to:'index.html'},{label:'Loja',to:'loja.html'},{label:p.name}])}
+  <div class="container" style="padding:3rem 1rem">
+    <div style="display:grid;gap:3rem;grid-template-columns:1fr;align-items:start" id="prod-grid">
+      <div class="bg-surface border-default" style="aspect-ratio:1;overflow:hidden"><img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover"></div>
+      <div>
+        <div class="product-brand">${p.brand}</div>
+        <h1 style="font-size:2rem;margin:0.5rem 0">${p.name}</h1>
+        <div style="display:flex;align-items:center;gap:0.5rem;color:hsl(var(--muted-foreground));font-size:0.875rem"><span class="star">${stars}</span> (${p.reviews} avaliações)</div>
+        <div style="margin:1.5rem 0;display:flex;align-items:baseline;gap:0.75rem">
+          <span style="font-size:2rem;font-weight:700;color:hsl(var(--primary))">${formatPrice(p.price)}</span>
+          ${oldPriceHtml}
+        </div>
+        <p style="color:hsl(var(--muted-foreground));margin-bottom:2rem">${p.description}</p>
+        <div style="display:flex;gap:0.75rem;align-items:center;margin-bottom:1.5rem">
+          <div class="qty-control"><button onclick="document.getElementById('qty').value=Math.max(1,parseInt(document.getElementById('qty').value)-1)">−</button><input id="qty" type="text" value="1"><button onclick="document.getElementById('qty').value=parseInt(document.getElementById('qty').value)+1">+</button></div>
+          <button class="btn btn-hero btn-lg" style="flex:1" onclick="addToCart('${p.id}', parseInt(document.getElementById('qty').value))">Adicionar ao carrinho</button>
+        </div>
+        <button class="btn btn-outline" style="width:100%">♡ Adicionar à wishlist</button>
+        <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid hsl(var(--border));font-size:0.875rem;color:hsl(var(--muted-foreground))">
+          <p>✓ ${p.stock} em estoque</p>
+          <p>✓ Frete grátis acima de R$ 499</p>
+          <p>✓ Garantia de 12 meses</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>@media(min-width:1024px){#prod-grid{grid-template-columns:1fr 1fr}}</style>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

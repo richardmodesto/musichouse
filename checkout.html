@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const cart = getCart();
+const items = cart.map(c => ({ ...c, product: PRODUCTS.find(p => p.id === c.id) })).filter(c => c.product);
+const subtotal = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+const frete = subtotal > 499 ? 0 : 49.90;
+const total = subtotal + frete;
+const content = `
+  ${renderPageHeader('Checkout', 'Finalize seu pedido em 3 etapas.', [{label:'Carrinho',to:'carrinho.html'},{label:'Checkout'}])}
+  <div class="container">
+    <div class="cart-grid">
+      <form class="form-box" onsubmit="event.preventDefault(); localStorage.removeItem('mh_cart'); showToast('Pedido realizado com sucesso!'); setTimeout(() => location.href='conta/pedidos.html', 1500);">
+        <h3 style="margin-bottom:1rem">📋 Endereço de entrega</h3>
+        <div class="form-field"><label class="form-label">Nome completo</label><input class="form-input" required></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="form-field"><label class="form-label">CEP</label><input class="form-input" required></div>
+          <div class="form-field"><label class="form-label">Telefone</label><input class="form-input" required></div>
+        </div>
+        <div class="form-field"><label class="form-label">Endereço</label><input class="form-input" required></div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:1rem">
+          <div class="form-field"><label class="form-label">Número</label><input class="form-input" required></div>
+          <div class="form-field"><label class="form-label">Cidade</label><input class="form-input" required></div>
+        </div>
+        <h3 style="margin:2rem 0 1rem">💳 Pagamento</h3>
+        <div class="form-field"><label class="form-label">Forma de pagamento</label>
+          <select class="form-select"><option>Cartão de crédito (até 12x sem juros)</option><option>PIX (5% de desconto)</option><option>Boleto bancário</option></select>
+        </div>
+        <div class="form-field"><label class="form-label">Número do cartão</label><input class="form-input" placeholder="0000 0000 0000 0000"></div>
+        <button type="submit" class="btn btn-hero btn-lg" style="width:100%;margin-top:1rem">Confirmar pedido — ${formatPrice(total)}</button>
+      </form>
+      <aside class="cart-summary">
+        <h3 style="margin-bottom:1rem">Resumo do pedido</h3>
+        ${items.map(i => `<div style="display:flex;justify-content:space-between;font-size:0.875rem;margin-bottom:0.5rem"><span>${i.qty}× ${i.product.name}</span><span>${formatPrice(i.product.price * i.qty)}</span></div>`).join('') || '<p style="color:hsl(var(--muted-foreground))">Carrinho vazio</p>'}
+        <div style="border-top:1px solid hsl(var(--border));margin-top:1rem;padding-top:1rem">
+          <div class="cart-summary-row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+          <div class="cart-summary-row"><span>Frete</span><span>${frete === 0 ? 'Grátis' : formatPrice(frete)}</span></div>
+          <div class="cart-summary-row cart-summary-total"><span>Total</span><span style="color:hsl(var(--primary))">${formatPrice(total)}</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

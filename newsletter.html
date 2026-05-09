@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newsletter — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = renderFormPage({
+  title: 'Newsletter',
+  subtitle: 'Receba ofertas, lançamentos e dicas direto no seu e-mail.',
+  breadcrumbs: [{label:'Home',to:'index.html'},{label:'Newsletter'}],
+  fields: [{"label": "Nome", "name": "name", "required": true}, {"label": "E-mail", "name": "email", "type": "email", "required": true}, {"label": "Interesses principais", "name": "interests", "type": "select", "options": ["Guitarras", "Est\u00fadio", "DJ", "Produ\u00e7\u00e3o musical", "Pro audio ao vivo", "Tudo"]}],
+  submitLabel: 'Inscrever-se',
+  side: ``
+});
+mountLayout(content);
+
+  </script>
+</body>
+</html>

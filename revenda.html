@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venda seu equipamento — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = renderFormPage({
+  title: 'Venda seu equipamento',
+  subtitle: 'Avaliamos e compramos seu instrumento usado.',
+  breadcrumbs: [{label:'Home',to:'index.html'},{label:'Venda seu equipamento'}],
+  fields: [{"label": "Nome", "name": "name", "required": true}, {"label": "E-mail", "name": "email", "type": "email", "required": true}, {"label": "Telefone/WhatsApp", "name": "phone", "required": true}, {"label": "Marca", "name": "brand", "required": true}, {"label": "Modelo", "name": "model", "required": true}, {"label": "Ano", "name": "year"}, {"label": "Estado de conserva\u00e7\u00e3o", "name": "state", "type": "select", "options": ["Novo (nunca usado)", "Seminovo (pouco uso)", "Usado (em bom estado)", "Usado (com marcas)", "Para reparo"]}, {"label": "Valor pretendido (R$)", "name": "price", "type": "number"}, {"label": "Descri\u00e7\u00e3o e acess\u00f3rios inclusos", "name": "desc", "type": "textarea"}],
+  submitLabel: 'Enviar para avaliação',
+  side: ``
+});
+mountLayout(content);
+
+  </script>
+</body>
+</html>

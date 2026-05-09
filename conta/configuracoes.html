@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações — Admin Music House</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+
+const sidebar = `
+  <aside class="border-default bg-surface" style="padding:1.5rem;height:fit-content">
+    <h3 style="margin-bottom:1rem">Minha conta</h3>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:0.25rem">
+      <li><a href="../conta.html" style="display:block;padding:0.5rem 0.75rem;border-radius:4px;font-size:0.875rem">Visão geral</a></li>
+      <li><a href="pedidos.html" style="display:block;padding:0.5rem 0.75rem;border-radius:4px;font-size:0.875rem;${'pedidos.html'==='configuracoes.html'?'background:hsl(var(--primary)/0.15);color:hsl(var(--primary))':''}">Pedidos</a></li>
+      <li><a href="wishlist.html" style="display:block;padding:0.5rem 0.75rem;border-radius:4px;font-size:0.875rem;${'wishlist.html'==='configuracoes.html'?'background:hsl(var(--primary)/0.15);color:hsl(var(--primary))':''}">Wishlist</a></li>
+      <li><a href="enderecos.html" style="display:block;padding:0.5rem 0.75rem;border-radius:4px;font-size:0.875rem;${'enderecos.html'==='configuracoes.html'?'background:hsl(var(--primary)/0.15);color:hsl(var(--primary))':''}">Endereços</a></li>
+      <li><a href="configuracoes.html" style="display:block;padding:0.5rem 0.75rem;border-radius:4px;font-size:0.875rem;${'configuracoes.html'==='configuracoes.html'?'background:hsl(var(--primary)/0.15);color:hsl(var(--primary))':''}">Configurações</a></li>
+    </ul>
+    <a href="../login.html" class="btn btn-ghost btn-sm" style="margin-top:1rem;width:100%">Sair</a>
+  </aside>
+`;
+const content = `
+  ${renderPageHeader('Configurações', '', [{label:'Home',to:'../index.html'},{label:'Conta',to:'../conta.html'},{label:'Configurações'}])}
+  <div class="container" style="padding:2rem 1rem">
+    <div style="display:grid;gap:2rem;grid-template-columns:1fr" id="g">
+      ${sidebar}
+      <div>
+<form class="form-box" onsubmit="event.preventDefault(); showToast('Dados atualizados.');">
+  <div class="form-field"><label class="form-label">Nome completo</label><input class="form-input" value="João Silva"></div>
+  <div class="form-field"><label class="form-label">E-mail</label><input class="form-input" type="email" value="joao@email.com"></div>
+  <div class="form-field"><label class="form-label">Telefone</label><input class="form-input" value="(11) 99999-9999"></div>
+  <div class="form-field"><label class="form-label">Nova senha</label><input class="form-input" type="password" placeholder="Deixe em branco para não alterar"></div>
+  <button type="submit" class="btn btn-hero">Salvar alterações</button>
+</form>
+</div>
+    </div>
+  </div>
+  <style>@media(min-width:768px){#g{grid-template-columns:240px 1fr}}</style>
+`;
+document.body.innerHTML = renderNavbar() + `<main>${content}</main>` + renderFooter();
+updateCartBadge();
+
+  </script>
+</body>
+</html>

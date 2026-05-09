@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = renderFormPage({
+  title: 'Entrar',
+  subtitle: 'Acesse sua conta Music House.',
+  breadcrumbs: [{label:'Home',to:'index.html'},{label:'Entrar'}],
+  fields: [{"label": "E-mail", "name": "email", "type": "email", "required": true}, {"label": "Senha", "name": "password", "type": "password", "required": true}],
+  submitLabel: 'Entrar',
+  side: `<div class="border-default bg-surface" style="padding:1.5rem"><p style="font-size:0.875rem;margin-bottom:1rem">Não tem conta?</p><a href="cadastro.html" class="btn btn-outline">Criar conta</a><p style="font-size:0.875rem;margin-top:1rem"><a href="recuperar-senha.html" class="text-primary">Esqueci minha senha</a></p></div>`
+});
+mountLayout(content);
+
+  </script>
+</body>
+</html>

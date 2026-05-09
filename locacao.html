@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Locação de equipamentos — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = renderFormPage({
+  title: 'Locação de equipamentos',
+  subtitle: 'Aluguel de PA, instrumentos e backline.',
+  breadcrumbs: [{label:'Home',to:'index.html'},{label:'Locação de equipamentos'}],
+  fields: [{"label": "Nome/Empresa", "name": "name", "required": true}, {"label": "E-mail", "name": "email", "type": "email", "required": true}, {"label": "Telefone", "name": "phone", "required": true}, {"label": "Tipo de evento", "name": "event", "type": "select", "options": ["Show", "Casamento", "Corporativo", "Igreja", "Festa", "Grava\u00e7\u00e3o", "Outro"]}, {"label": "Data do evento", "name": "date", "type": "date", "required": true}, {"label": "Local do evento", "name": "place"}, {"label": "P\u00fablico estimado", "name": "audience", "type": "number"}, {"label": "Equipamentos necess\u00e1rios", "name": "equip", "type": "textarea", "required": true}],
+  submitLabel: 'Solicitar cotação',
+  side: ``
+});
+mountLayout(content);
+
+  </script>
+</body>
+</html>

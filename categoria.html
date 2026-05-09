@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categoria — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const slug = getQueryParam('slug') || 'guitarras';
+const cat = CATEGORIES.find(c => c.slug === slug) || CATEGORIES[0];
+const items = PRODUCTS.filter(p => p.category === cat.slug);
+const content = `
+  ${renderPageHeader(cat.name, cat.tagline, [{label:'Home', to:'index.html'},{label:'Loja', to:'loja.html'},{label:cat.name}])}
+  <div class="container" style="padding:3rem 1rem">
+    ${items.length ? `<div class="product-grid">${items.map(renderProductCard).join('')}</div>` :
+      `<div style="text-align:center;padding:4rem;color:hsl(var(--muted-foreground))">Nenhum produto nesta categoria ainda.</div>`}
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

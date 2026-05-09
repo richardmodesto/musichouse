@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trocas e devoluções — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = renderFormPage({
+  title: 'Trocas e devoluções',
+  subtitle: 'Solicite a troca ou devolução de um produto.',
+  breadcrumbs: [{label:'Home',to:'index.html'},{label:'Trocas e devoluções'}],
+  fields: [{"label": "N\u00famero do pedido", "name": "order", "required": true}, {"label": "E-mail do pedido", "name": "email", "type": "email", "required": true}, {"label": "Motivo", "name": "reason", "type": "select", "options": ["Produto com defeito", "Produto errado", "N\u00e3o gostei", "Outro"]}, {"label": "Detalhes", "name": "details", "type": "textarea", "required": true}],
+  submitLabel: 'Solicitar troca',
+  side: ``
+});
+mountLayout(content);
+
+  </script>
+</body>
+</html>

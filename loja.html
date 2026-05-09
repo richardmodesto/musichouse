@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = `
+  ${renderPageHeader('Loja completa', 'Mais de 6.000 produtos selecionados para músicos exigentes.', [{label:'Home', to:'index.html'},{label:'Loja'}])}
+  <div class="container" style="padding:3rem 1rem">
+    <div style="display:grid;gap:2rem;grid-template-columns:240px 1fr" id="grid">
+      <aside class="border-default bg-surface" style="padding:1.5rem">
+        <h3 style="font-size:0.875rem;text-transform:uppercase;letter-spacing:0.1em;color:hsl(var(--primary));margin-bottom:1rem">Categorias</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem">
+          <li><a href="loja.html" style="font-size:0.875rem;color:hsl(var(--primary))">Todas</a></li>
+          ${CATEGORIES.map(c => `<li><a href="categoria.html?slug=${c.slug}" style="font-size:0.875rem;color:hsl(var(--muted-foreground))">${c.name}</a></li>`).join('')}
+        </ul>
+        <h3 style="font-size:0.875rem;text-transform:uppercase;letter-spacing:0.1em;color:hsl(var(--primary));margin:2rem 0 1rem">Faixa de preço</h3>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.875rem">
+          <label><input type="checkbox"> Até R$ 1.000</label>
+          <label><input type="checkbox"> R$ 1.000 - R$ 5.000</label>
+          <label><input type="checkbox"> R$ 5.000 - R$ 10.000</label>
+          <label><input type="checkbox"> Acima de R$ 10.000</label>
+        </div>
+      </aside>
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:1.5rem;align-items:center">
+          <span style="color:hsl(var(--muted-foreground));font-size:0.875rem">${PRODUCTS.length} produtos encontrados</span>
+          <select class="form-select" style="max-width:200px"><option>Mais vendidos</option><option>Menor preço</option><option>Maior preço</option><option>Mais novos</option></select>
+        </div>
+        <div class="product-grid">
+          ${PRODUCTS.map(renderProductCard).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+`;
+mountLayout(content, 'loja');
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const posts = [
+  {slug:'guia-microfones-2026',t:'Guia definitivo: como escolher seu primeiro microfone',d:'Dinâmico ou condensador? Cardioide ou omnidirecional? Resolvemos o dilema.',date:'15 abr 2026',img:'images/cat-mics.jpg'},
+  {slug:'home-studio-3000',t:'Home studio por menos de R$ 3.000',d:'Lista completa de equipamentos para começar a gravar com qualidade.',date:'08 abr 2026',img:'images/cat-mixers.jpg'},
+  {slug:'tubular-vs-modeler',t:'Amplificador valvulado vs modulador digital',d:'O eterno debate: qual entrega o melhor som hoje?',date:'01 abr 2026',img:'images/cat-speakers.jpg'},
+  {slug:'pedais-2026',t:'Top 10 pedais lançados em 2026',d:'Os pedais que estão dominando os pedalboards dos guitarristas.',date:'25 mar 2026',img:'images/cat-pedals.jpg'},
+];
+const content = `
+  ${renderPageHeader('Blog Music House', 'Reviews, dicas e tendências do mundo da música.', [{label:'Home',to:'index.html'},{label:'Blog'}])}
+  <div class="container" style="padding:3rem 1rem">
+    <div style="display:grid;gap:2rem;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">
+      ${posts.map(p => `<a href="blog-post.html?slug=${p.slug}" class="border-default bg-surface" style="display:block;overflow:hidden;transition:all 300ms"><img src="${p.img}" style="width:100%;height:180px;object-fit:cover" alt="${p.t}"><div style="padding:1.5rem"><div class="eyebrow" style="color:hsl(var(--muted-foreground))">${p.date}</div><h3 style="margin:0.5rem 0;font-size:1.25rem">${p.t}</h3><p style="color:hsl(var(--muted-foreground));font-size:0.875rem">${p.d}</p></div></a>`).join('')}
+    </div>
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

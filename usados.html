@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usados — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = `
+  ${renderPageHeader('Equipamentos usados', 'Seminovos certificados com garantia Music House.', [{label:'Home',to:'index.html'},{label:'Usados'}])}
+  <div class="container" style="padding:3rem 1rem">
+    <div class="product-grid">${PRODUCTS.slice(0,6).map(p => renderProductCard({...p, badge:'Usado', price: p.price * 0.6})).join('')}</div>
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

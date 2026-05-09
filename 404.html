@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Não encontrado — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = `
+  <div style="min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:4rem 1rem">
+    <div>
+      <div class="eyebrow" style="font-size:14px">Erro 404</div>
+      <h1 style="font-size:5rem;margin:1rem 0;color:hsl(var(--primary))">Off-key</h1>
+      <p style="color:hsl(var(--muted-foreground));margin-bottom:2rem">A página que procura não está na nossa setlist.</p>
+      <a href="index.html" class="btn btn-hero btn-lg">Voltar ao início</a>
+    </div>
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

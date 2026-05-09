@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fale conosco — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = renderFormPage({
+  title: 'Fale conosco',
+  subtitle: 'Tire suas dúvidas, sugestões ou reclamações.',
+  breadcrumbs: [{label:'Home',to:'index.html'},{label:'Fale conosco'}],
+  fields: [{"label": "Nome", "name": "name", "required": true}, {"label": "E-mail", "name": "email", "type": "email", "required": true}, {"label": "Telefone", "name": "phone"}, {"label": "Assunto", "name": "subject", "type": "select", "options": ["D\u00favida sobre produto", "Pedido", "Reclama\u00e7\u00e3o", "Sugest\u00e3o", "Outro"]}, {"label": "Mensagem", "name": "message", "type": "textarea", "required": true}],
+  submitLabel: 'Enviar',
+  side: `<div class="border-default bg-surface" style="padding:1.5rem"><h3 style="margin-bottom:0.5rem">📞 Atendimento</h3><p style="color:hsl(var(--muted-foreground));font-size:0.875rem">0800 700 1234<br>seg-sex, 9h às 18h</p></div>`
+});
+mountLayout(content);
+
+  </script>
+</body>
+</html>

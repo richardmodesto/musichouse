@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos — Admin Music House</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+
+const sidebar = `
+  <aside class="admin-sidebar">
+    <h2>🎛️ Music House Admin</h2>
+    <ul class="admin-nav">
+      <li><a href="dashboard.html" class="${'produtos'==='dashboard'?'active':''}">📊 Dashboard</a></li>
+      <li><a href="produtos.html" class="${'produtos'==='produtos'?'active':''}">📦 Produtos</a></li>
+      <li><a href="categorias.html" class="${'produtos'==='categorias'?'active':''}">🗂️ Categorias</a></li>
+    </ul>
+    <a href="../index.html" class="btn btn-ghost btn-sm" style="margin-top:2rem;width:100%">← Voltar ao site</a>
+  </aside>
+`;
+document.body.innerHTML = `<div class="admin-shell">${sidebar}<main class="admin-content">
+  <div style="display:flex;justify-content:space-between;margin-bottom:2rem">
+    <h1 style="font-size:2rem">Produtos</h1>
+    <button class="btn btn-hero" onclick="alert('Modal: Novo produto (com combobox de Categoria)')">+ Novo produto</button>
+  </div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Nome</th><th>Marca</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th>Status</th><th></th></tr></thead><tbody>
+    ${PRODUCTS.map(p => `<tr><td><strong>${p.name}</strong></td><td>${p.brand}</td><td>${p.category}</td><td>${formatPrice(p.price)}</td><td>${p.stock}</td><td><span class="badge-pill badge-active">Ativo</span></td><td><button class="btn btn-ghost btn-sm">✏️</button> <button class="btn btn-ghost btn-sm">🗑️</button></td></tr>`).join('')}
+  </tbody></table></div>
+</main></div>`;
+
+  </script>
+</body>
+</html>

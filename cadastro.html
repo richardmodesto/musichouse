@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar conta — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = renderFormPage({
+  title: 'Criar conta',
+  subtitle: 'Tenha acesso a ofertas exclusivas.',
+  breadcrumbs: [{label:'Home',to:'index.html'},{label:'Criar conta'}],
+  fields: [{"label": "Nome completo", "name": "name", "required": true}, {"label": "E-mail", "name": "email", "type": "email", "required": true}, {"label": "CPF", "name": "cpf", "required": true}, {"label": "Telefone", "name": "phone", "required": true}, {"label": "Senha", "name": "password", "type": "password", "required": true}, {"label": "Confirmar senha", "name": "password2", "type": "password", "required": true}],
+  submitLabel: 'Criar conta',
+  side: ``
+});
+mountLayout(content);
+
+  </script>
+</body>
+</html>

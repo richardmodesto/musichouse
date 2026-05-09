@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre nós — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = `
+  ${renderPageHeader('Sobre nós', 'Música é nossa linguagem desde 1998.', [{label:'Home',to:'index.html'},{label:'Sobre nós'}])}
+  <div class="container" style="padding:3.5rem 1rem">
+    
+<div style="max-width:780px">
+  <p style="font-size:1.125rem;color:hsl(var(--muted-foreground));margin-bottom:1.5rem">Fundada em 1998 por músicos para músicos, a Music House nasceu com a missão de democratizar o acesso a equipamentos de áudio profissionais no Brasil.</p>
+  <p style="margin-bottom:1.5rem">Hoje, somos a maior rede especializada em instrumentos musicais e pro audio do país, com 12 lojas físicas e atendimento em todo território nacional.</p>
+  <h2 style="margin:2rem 0 1rem">Nossos valores</h2>
+  <ul style="color:hsl(var(--muted-foreground));margin-left:1.5rem">
+    <li style="margin-bottom:0.5rem">Curadoria por músicos ativos</li>
+    <li style="margin-bottom:0.5rem">Transparência nas vendas</li>
+    <li style="margin-bottom:0.5rem">Suporte técnico especializado</li>
+    <li style="margin-bottom:0.5rem">Compromisso com a comunidade musical</li>
+  </ul>
+</div>
+
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

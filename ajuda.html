@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de ajuda — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = `
+  ${renderPageHeader('Central de ajuda', 'Encontre respostas para as principais dúvidas.', [{label:'Home',to:'index.html'},{label:'Central de ajuda'}])}
+  <div class="container" style="padding:3.5rem 1rem">
+    
+<div style="display:grid;gap:1rem;max-width:780px">
+  ${[{q:'Como rastreio meu pedido?',a:'Acesse Minha Conta > Pedidos para ver o status em tempo real.'},{q:'Qual é o prazo de entrega?',a:'De 2 a 7 dias úteis para todo o Brasil. Frete expresso em 24h disponível.'},{q:'Como funciona a garantia?',a:'Todos os produtos novos têm 12 meses de garantia. Garantia estendida disponível.'},{q:'Posso trocar um produto?',a:'Sim, dentro de 7 dias após o recebimento, sem uso e na embalagem original.'},{q:'Aceitam meu cartão?',a:'Sim, aceitamos todas as bandeiras: Visa, Mastercard, Elo, Amex, Hipercard.'}].map(f => `<details class="border-default bg-surface" style="padding:1.25rem"><summary style="cursor:pointer;font-weight:600">${f.q}</summary><p style="margin-top:0.75rem;color:hsl(var(--muted-foreground))">${f.a}</p></details>`).join('')}
+</div>
+
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

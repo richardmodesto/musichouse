@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Admin Music House</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+
+const sidebar = `
+  <aside class="admin-sidebar">
+    <h2>🎛️ Music House Admin</h2>
+    <ul class="admin-nav">
+      <li><a href="dashboard.html" class="${'dashboard'==='dashboard'?'active':''}">📊 Dashboard</a></li>
+      <li><a href="produtos.html" class="${'dashboard'==='produtos'?'active':''}">📦 Produtos</a></li>
+      <li><a href="categorias.html" class="${'dashboard'==='categorias'?'active':''}">🗂️ Categorias</a></li>
+    </ul>
+    <a href="../index.html" class="btn btn-ghost btn-sm" style="margin-top:2rem;width:100%">← Voltar ao site</a>
+  </aside>
+`;
+document.body.innerHTML = `<div class="admin-shell">${sidebar}<main class="admin-content">
+  <h1 style="font-size:2rem;margin-bottom:2rem">Dashboard</h1>
+  <div style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-bottom:2rem">
+    <div class="border-default bg-surface" style="padding:1.5rem"><div class="eyebrow">Vendas (mês)</div><div style="font-size:2rem;font-weight:700;color:hsl(var(--primary))">R$ 248.5k</div></div>
+    <div class="border-default bg-surface" style="padding:1.5rem"><div class="eyebrow">Pedidos</div><div style="font-size:2rem;font-weight:700;color:hsl(var(--primary))">142</div></div>
+    <div class="border-default bg-surface" style="padding:1.5rem"><div class="eyebrow">Produtos</div><div style="font-size:2rem;font-weight:700;color:hsl(var(--primary))">${PRODUCTS.length}</div></div>
+    <div class="border-default bg-surface" style="padding:1.5rem"><div class="eyebrow">Categorias</div><div style="font-size:2rem;font-weight:700;color:hsl(var(--primary))">${CATEGORIES.length}</div></div>
+  </div>
+  <h3 style="margin-bottom:1rem">Pedidos recentes</h3>
+  <div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>Cliente</th><th>Total</th><th>Status</th><th>Data</th></tr></thead><tbody>
+    <tr><td>10248</td><td>João Silva</td><td>R$ 7.499,00</td><td><span class="badge-pill badge-active">Entregue</span></td><td>15/04/26</td></tr>
+    <tr><td>10247</td><td>Maria Costa</td><td>R$ 3.299,00</td><td><span class="badge-pill" style="color:hsl(var(--primary))">Pago</span></td><td>15/04/26</td></tr>
+    <tr><td>10246</td><td>Pedro Rocha</td><td>R$ 18.999,00</td><td><span class="badge-pill" style="color:hsl(var(--primary))">Processando</span></td><td>14/04/26</td></tr>
+  </tbody></table></div>
+</main></div>`;
+
+  </script>
+</body>
+</html>

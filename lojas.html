@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nossas lojas — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = `
+  ${renderPageHeader('Nossas lojas', 'Visite uma de nossas 12 unidades pelo Brasil.', [{label:'Home',to:'index.html'},{label:'Nossas lojas'}])}
+  <div class="container" style="padding:3.5rem 1rem">
+    
+<div style="display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+  ${[{c:'São Paulo - Centro',a:'Av. Paulista, 1000',t:'(11) 3000-0001'},{c:'São Paulo - Zona Oeste',a:'Av. Faria Lima, 500',t:'(11) 3000-0002'},{c:'Rio de Janeiro - Copacabana',a:'Av. Atlântica, 200',t:'(21) 3000-0003'},{c:'Belo Horizonte',a:'Av. Afonso Pena, 1500',t:'(31) 3000-0004'},{c:'Curitiba',a:'R. das Flores, 800',t:'(41) 3000-0005'},{c:'Porto Alegre',a:'Av. Ipiranga, 600',t:'(51) 3000-0006'},{c:'Brasília',a:'SCS Quadra 7',t:'(61) 3000-0007'},{c:'Salvador',a:'Av. Tancredo Neves, 100',t:'(71) 3000-0008'},{c:'Recife',a:'R. da Aurora, 400',t:'(81) 3000-0009'},{c:'Fortaleza',a:'Av. Beira Mar, 300',t:'(85) 3000-0010'},{c:'Goiânia',a:'Av. T-9, 200',t:'(62) 3000-0011'},{c:'Campinas',a:'R. Barão de Jaguara, 100',t:'(19) 3000-0012'}].map(s => `<div class="border-default bg-surface" style="padding:1.5rem"><h3 style="margin-bottom:0.5rem">${s.c}</h3><p style="color:hsl(var(--muted-foreground));font-size:0.875rem">${s.a}</p><p style="color:hsl(var(--primary));font-size:0.875rem;margin-top:0.5rem">📞 ${s.t}</p></div>`).join('')}
+</div>
+
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

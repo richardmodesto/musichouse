@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aulas de música — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = renderFormPage({
+  title: 'Aulas de música',
+  subtitle: 'Professores certificados para todos os níveis.',
+  breadcrumbs: [{label:'Home',to:'index.html'},{label:'Aulas de música'}],
+  fields: [{"label": "Nome do aluno", "name": "name", "required": true}, {"label": "E-mail respons\u00e1vel", "name": "email", "type": "email", "required": true}, {"label": "Telefone", "name": "phone", "required": true}, {"label": "Idade", "name": "age", "type": "number"}, {"label": "Instrumento desejado", "name": "inst", "type": "select", "options": ["Guitarra", "Baixo", "Bateria", "Teclado/Piano", "Canto", "Viol\u00e3o", "Saxofone", "Outro"]}, {"label": "N\u00edvel", "name": "level", "type": "select", "options": ["Iniciante", "Intermedi\u00e1rio", "Avan\u00e7ado"]}, {"label": "Modalidade", "name": "mode", "type": "select", "options": ["Presencial", "Online", "H\u00edbrido"]}, {"label": "Mensagem", "name": "msg", "type": "textarea"}],
+  submitLabel: 'Agendar aula experimental',
+  side: ``
+});
+mountLayout(content);
+
+  </script>
+</body>
+</html>

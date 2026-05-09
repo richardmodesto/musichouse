@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const content = `
+  ${renderPageHeader('Política de Privacidade', 'Como tratamos seus dados pessoais.', [{label:'Home',to:'index.html'},{label:'Política de Privacidade'}])}
+  <div class="container" style="padding:3.5rem 1rem">
+    
+<div style="max-width:780px;color:hsl(var(--muted-foreground))">
+  <h2 style="color:hsl(var(--foreground));margin:1.5rem 0 0.75rem">Coleta de dados</h2>
+  <p style="margin-bottom:1rem">Coletamos apenas os dados necessários para processar seu pedido e melhorar sua experiência.</p>
+  <h2 style="color:hsl(var(--foreground));margin:1.5rem 0 0.75rem">Uso dos dados</h2>
+  <p style="margin-bottom:1rem">Seus dados são utilizados exclusivamente para entrega, suporte e comunicações que você autorizar.</p>
+  <h2 style="color:hsl(var(--foreground));margin:1.5rem 0 0.75rem">LGPD</h2>
+  <p style="margin-bottom:1rem">Estamos em conformidade com a Lei Geral de Proteção de Dados (LGPD).</p>
+</div>
+
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

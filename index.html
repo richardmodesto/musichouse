@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music House — Equipamentos de áudio, instrumentos e estúdio</title>
+  <meta name="description" content="Loja de equipamentos de som, instrumentos musicais, microfones, pedais, mesas e mais. Curadoria desde 1998.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    const usps = [
+      { icon: 'images/fast-delivery.png', iconAlt: 'Frete grátis', t: 'Frete grátis', s: 'Acima de R$ 499' },
+      { icon: 'images/edc.png', iconAlt: 'Parcelamento', t: 'Em até 12x', s: 'Sem juros' },
+      { icon: 'images/insurance.png', iconAlt: 'Garantia estendida', t: 'Garantia estendida', s: 'Até 3 anos' },
+      { icon: 'images/customer-support.png', iconAlt: 'Suporte técnico', t: 'Suporte músicos', s: 'Atendimento técnico' },
+    ];
+    const stats = [
+      { k: '+36k', l: 'produtos' }, { k: '26', l: 'anos no mercado' }, { k: '12', l: 'lojas físicas' },
+      { k: '98%', l: 'clientes satisfeitos' }, { k: '350+', l: 'marcas parceiras' }, { k: '24h', l: 'envio expresso' },
+    ];
+
+    const content = `
+      <section class="hero">
+        <div class="grid-bg" style="position:absolute;inset:0;opacity:0.25"></div>
+        <img src="images/hero-studio.jpg" alt="Estúdio de áudio com console e instrumentos" class="hero-bg-image">
+        <div class="hero-overlay"></div>
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-eyebrow animate-fade-up">▸ Coleção 2026 · ao vivo</div>
+            <h1 class="animate-fade-up">Som que se <span class="text-primary glow-text">escuta</span>.<br>Equipamento que <span class="italic">equipa</span>.</h1>
+            <p class="animate-fade-up">A loja preferida de quem leva música a sério. Mais de 36.000 produtos de palco e estúdio com curadoria de músicos.</p>
+            <div class="hero-cta animate-fade-up">
+              <a href="loja.html" class="btn btn-hero btn-lg">Explorar a loja →</a>
+              <a href="ofertas.html" class="btn btn-neon btn-lg">Ofertas semanais</a>
+            </div>
+            <div class="vu-meter">
+              ${Array.from({ length: 24 }).map((_, i) => `<span class="vu-bar" style="animation-delay:${i*60}ms;height:${30+((i*13)%70)}%"></span>`).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="usp-strip">
+        <div class="container">
+          <div class="usp-grid">
+            ${usps.map(u => `<div class="usp-item"><img src="${u.icon}" alt="${u.iconAlt}" class="usp-icon"><div><div class="usp-title">${u.t}</div><div class="usp-sub">${u.s}</div></div></div>`).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Categorias</div>
+            <h2 class="section-title">Encontre o seu instrumento</h2>
+            <p class="section-desc">Do palco ao home studio. Tudo curado por quem toca.</p>
+          </div>
+          <a href="loja.html" class="text-primary" style="font-size:0.875rem">Ver todas →</a>
+        </div>
+        <div class="cat-grid">
+          ${CATEGORIES.map(c => `
+            <a href="categoria.html?slug=${c.slug}" class="cat-card">
+              <img src="${c.image}" alt="${c.name}" loading="lazy">
+              <div class="cat-card-overlay"></div>
+              <div class="cat-card-content">
+                <div class="cat-tagline">${c.tagline}</div>
+                <h3 class="cat-name">${c.name}</h3>
+                <span class="cat-link">Explorar →</span>
+              </div>
+            </a>`).join('')}
+        </div>
+      </section>
+
+      <section class="container" style="padding-top:0">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Destaques</div>
+            <h2 class="section-title">Mais desejados pelos músicos</h2>
+          </div>
+          <a href="loja.html" class="text-primary" style="font-size:0.875rem">Ver tudo →</a>
+        </div>
+        <div class="product-grid">
+          ${PRODUCTS.slice(0, 8).map(renderProductCard).join('')}
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="grid-bg" style="position:absolute;inset:0;opacity:0.2"></div>
+        <div class="container" style="position:relative;padding:5rem 1rem">
+          <div class="cta-grid">
+            <div>
+              <div class="eyebrow">Music House Studio</div>
+              <h2 class="section-title">Monte seu home studio com quem entende.</h2>
+              <p class="section-desc">Atendimento personalizado para escolher monitores, interfaces, microfones e tratamento acústico — do quarto ao estúdio profissional.</p>
+              <div class="hero-cta">
+                <a href="orcamento.html" class="btn btn-hero">Pedir orçamento</a>
+                <a href="aulas.html" class="btn btn-studio">Ver aulas</a>
+              </div>
+            </div>
+            <div class="stats-grid">
+              ${stats.map(s => `<div class="stat-card"><div class="stat-num">${s.k}</div><div class="stat-label">${s.l}</div></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="marquee-section">
+        <div class="container text-center" style="margin-bottom:2rem">
+          <div class="eyebrow" style="color:hsl(var(--muted-foreground))">Marcas oficiais</div>
+        </div>
+        <div class="marquee-track">
+          ${[...BRANDS, ...BRANDS].map(b => `<span>${b}</span>`).join('')}
+        </div>
+      </section>
+    `;
+    mountLayout(content, 'home');
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofertas — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const onSale = PRODUCTS.filter(p => p.oldPrice);
+const content = `
+  ${renderPageHeader('Ofertas da semana', 'Descontos imperdíveis selecionados pelos nossos especialistas.', [{label:'Home',to:'index.html'},{label:'Ofertas'}])}
+  <div class="container" style="padding:3rem 1rem">
+    <div class="product-grid">${onSale.map(renderProductCard).join('')}</div>
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

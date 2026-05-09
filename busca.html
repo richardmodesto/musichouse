@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Busca — Music House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+
+const q = getQueryParam('q') || '';
+const results = q ? PRODUCTS.filter(p => p.name.toLowerCase().includes(q.toLowerCase()) || p.brand.toLowerCase().includes(q.toLowerCase())) : [];
+const content = `
+  ${renderPageHeader('Buscar', q ? `${results.length} resultados para "${q}"` : 'Encontre seu próximo equipamento.', [{label:'Home',to:'index.html'},{label:'Buscar'}])}
+  <div class="container" style="padding:3rem 1rem">
+    <form onsubmit="event.preventDefault(); location.href='busca.html?q='+encodeURIComponent(this.q.value);" style="margin-bottom:2rem;display:flex;gap:0.5rem;max-width:600px">
+      <input class="form-input" name="q" value="${q}" placeholder="O que está buscando?">
+      <button class="btn btn-primary">Buscar</button>
+    </form>
+    ${results.length ? `<div class="product-grid">${results.map(renderProductCard).join('')}</div>` : (q ? `<p style="color:hsl(var(--muted-foreground))">Nenhum resultado para "${q}".</p>` : '')}
+  </div>
+`;
+mountLayout(content);
+
+  </script>
+</body>
+</html>

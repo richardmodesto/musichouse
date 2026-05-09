@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endereços — Admin Music House</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+
+const sidebar = `
+  <aside class="border-default bg-surface" style="padding:1.5rem;height:fit-content">
+    <h3 style="margin-bottom:1rem">Minha conta</h3>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:0.25rem">
+      <li><a href="../conta.html" style="display:block;padding:0.5rem 0.75rem;border-radius:4px;font-size:0.875rem">Visão geral</a></li>
+      <li><a href="pedidos.html" style="display:block;padding:0.5rem 0.75rem;border-radius:4px;font-size:0.875rem;${'pedidos.html'==='enderecos.html'?'background:hsl(var(--primary)/0.15);color:hsl(var(--primary))':''}">Pedidos</a></li>
+      <li><a href="wishlist.html" style="display:block;padding:0.5rem 0.75rem;border-radius:4px;font-size:0.875rem;${'wishlist.html'==='enderecos.html'?'background:hsl(var(--primary)/0.15);color:hsl(var(--primary))':''}">Wishlist</a></li>
+      <li><a href="enderecos.html" style="display:block;padding:0.5rem 0.75rem;border-radius:4px;font-size:0.875rem;${'enderecos.html'==='enderecos.html'?'background:hsl(var(--primary)/0.15);color:hsl(var(--primary))':''}">Endereços</a></li>
+      <li><a href="configuracoes.html" style="display:block;padding:0.5rem 0.75rem;border-radius:4px;font-size:0.875rem;${'configuracoes.html'==='enderecos.html'?'background:hsl(var(--primary)/0.15);color:hsl(var(--primary))':''}">Configurações</a></li>
+    </ul>
+    <a href="../login.html" class="btn btn-ghost btn-sm" style="margin-top:1rem;width:100%">Sair</a>
+  </aside>
+`;
+const content = `
+  ${renderPageHeader('Endereços', '', [{label:'Home',to:'../index.html'},{label:'Conta',to:'../conta.html'},{label:'Endereços'}])}
+  <div class="container" style="padding:2rem 1rem">
+    <div style="display:grid;gap:2rem;grid-template-columns:1fr" id="g">
+      ${sidebar}
+      <div>
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+  <div class="border-default bg-surface" style="padding:1.5rem"><div class="eyebrow">Principal</div><strong>João Silva</strong><p style="color:hsl(var(--muted-foreground));margin-top:0.5rem;font-size:0.875rem">Av. Paulista, 1500 - Apto 802<br>Bela Vista, São Paulo - SP<br>CEP 01310-100</p><div style="margin-top:1rem;display:flex;gap:0.5rem"><button class="btn btn-outline btn-sm">Editar</button><button class="btn btn-ghost btn-sm">Remover</button></div></div>
+  <div class="border-default bg-surface" style="padding:1.5rem;border-style:dashed;display:flex;align-items:center;justify-content:center"><button class="btn btn-outline">+ Adicionar endereço</button></div>
+</div>
+</div>
+    </div>
+  </div>
+  <style>@media(min-width:768px){#g{grid-template-columns:240px 1fr}}</style>
+`;
+document.body.innerHTML = renderNavbar() + `<main>${content}</main>` + renderFooter();
+updateCartBadge();
+
+  </script>
+</body>
+</html>
